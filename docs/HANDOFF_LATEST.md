@@ -20,18 +20,29 @@
 - **[决定] 流水和同意记录要不要在数据库层面锁死（收回应用角色对 `credit_transactions`、`student_publication_consent_events`、`audit_logs` 的修改和删除权限）** — 推荐：做，先查清租户清除和归档恢复要用哪个角色删这些行 · 不定：「只增不改」只靠代码自觉，数据库不拦 · 自 2026-10-22
 - **[决定] 手动校准余额要不要强制填写原因** — 推荐：要，后台加一个必填原因，接口没有原因就拒绝 · 不定：页面只能写「目前不要求原因」 · 自 2026-10-22
 
-## 当前四层身份（v10.22.5，2026-11-27 · **已准备，未部署**）
+## 当前四层身份（v10.22.5，2026-11-27 · **已发布、已部署**）
 
-> 第 1–5 步在做；第 6–9 步未执行。下表写的是预期，部署后由实测回填（runbook 第 9 步）。
+> 第 6–9 步已执行，本表已由实测回填（runbook 第 9 步）。
 > 操作者：Claude 会话。发布由 Lee 2026-11-27 在本会话授权：「推送」「发」。
 
-| 层 | 精确事实 / 预期 |
+| 层 | 精确事实 |
 |---|---|
-| Source | 候选是 `main` 上的发布提交（提交后回填哈希）。内容：`d5b3079` 把 `blog` 加进 `RESERVED_SLUGS`。**零迁移**。 |
-| Package / SaaS | 预期 `dist/PWE-StudioSaaS-aws-10.22.5.tar.gz`。未构建。作归档。 |
-| Package / Edition | 预期 `dist/PWE-Studio-Edition-10.22.5.tar.gz`。未构建。 |
-| Production | 仍是 **v10.22.4**（`b688339`）。 |
-| Backup / migration | 本版零迁移，不设 `PWESTUDIO_ARM_BACKUP_TAKEN_FOR`。 |
+| Source | 部署的是 `953fbcb3a0bbaba244593342bf2f57a9d120766b`，已在 `origin/main`。内容：`d5b3079` 把 `blog` 加进 `RESERVED_SLUGS`。**零迁移**。local gate `All checks passed`，pytest 2745 passed / 41 skipped；CI gate 在同一提交上通过（run 45832073057）。 |
+| Package / SaaS | `dist/PWE-StudioSaaS-aws-10.22.5.tar.gz`，SHA-256 `0f0dbaf10263443819ae07ba622cefbd89b4f5dbe7d24b9fec09bf26a4083793`，`BUILD_INFO` commit `953fbcb…`。作归档。 |
+| Package / Edition | `dist/PWE-Studio-Edition-10.22.5.tar.gz`，SHA-256 `b202be87eef1ab2e54442d34ad820742166e08772af530dd3d91dd0e0544f890`，`BUILD_INFO` commit `953fbcb…`。两个包通过 `verify_release_bundles.sh`；三方提交守卫全等。 |
+| Production | `pwestudio.online` = **v10.22.5**（Oracle ARM，commit `953fbcb`）。2026-11-27 由 `bash deploy/oracle/pwestudio_arm.sh deploy 953fbcb3a0bbaba244593342bf2f57a9d120766b` 部署，脚本末行 `Deployed: 953fbcb3a0bb as v10.22.5`；深健康 `appVersion=10.22.5`、`db=ok`、`mode=saas`，磁盘 23.7%。运行中的容器里 `workspaces.py:83` 是 `"blog",`。 |
+| Backup / migration | **本版零迁移**。主机最近一次定时备份 2026-11-26 03:15 AEDT，`db exit=0`；下一次 2026-11-27 03:16 AEDT。 |
+
+### 部署后验收（生产实测，2026-11-27）
+
+| 验的东西 | 结果 |
+|---|---|
+| 公开地址 | `/blog/`、`/zh/blog/`（pwe-house）、`/studio`、`/lets-paint-showcase` 都是 200 |
+
+### 这次不声称的
+
+- **浏览器矩阵没有跑。** 本机的 Playwright 浏览器不在了（`playwright install` 提示缺失）。本版只改一个保留字，验收用的是深健康、公开地址和容器里的代码。
+- **没有在生产上试建一个叫 blog 的租户。** 拒绝路径由 `test_public_site.py` 覆盖。
 
 ## 上一版四层身份（v10.22.4，2026-10-22 · 已发布、已部署）
 

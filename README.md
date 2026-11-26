@@ -20,9 +20,9 @@ The documentation authority map is `docs/README.md`.
 
 | Layer | Verified state | Evidence |
 |---|---|---|
-| Source | **v10.22.5, release candidate** — on `main`, not deployed | One reserved slug; **zero migrations**. Local gate and CI gate results are recorded at step 9. |
-| Package | **not built yet** | Expected `dist/PWE-StudioSaaS-aws-10.22.5.tar.gz` (archival) and `dist/PWE-Studio-Edition-10.22.5.tar.gz`. |
-| Production | **v10.22.4** (`pwestudio.online`, Oracle ARM, commit `b688339`) | v10.22.5 is not deployed. |
+| Source | **v10.22.5, released** — deployed commit `953fbcb` on `main` | One reserved slug; **zero migrations**. Local gate `All checks passed`, pytest 2745 passed / 41 skipped; CI gate passed on the same commit. |
+| Package | **built and verified** | `dist/PWE-StudioSaaS-aws-10.22.5.tar.gz` SHA-256 `0f0dbaf10263443819ae07ba622cefbd89b4f5dbe7d24b9fec09bf26a4083793` (archival); `dist/PWE-Studio-Edition-10.22.5.tar.gz` SHA-256 `b202be87eef1ab2e54442d34ad820742166e08772af530dd3d91dd0e0544f890`. Three-way commit guard equal. |
+| Production | **v10.22.5** (`pwestudio.online`, Oracle ARM, commit `953fbcb`) | Measured 2026-11-27: deep health `db=ok`, `mode=saas`; the running image reserves `blog`. The browser matrix was not run (local Playwright browsers missing). |
 
 Source, Package and Production are separate facts; do not infer Production
 from `VERSION` or from an archive filename.
