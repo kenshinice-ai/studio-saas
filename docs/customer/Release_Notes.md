@@ -1,5 +1,14 @@
 # PWE Studio — Release Notes and Acceptance Evidence
 
+## v10.22.5 — 「blog」不再能用作工作室地址
+
+**零迁移，正常使用时你看不到任何变化。**
+
+- pwestudio.online 上新开了博客（`/blog/`）。新建工作室时，地址不能再取名 `blog`，否则这个工作室的公开页面会被博客挡住、打不开。
+- 现有的工作室都不受影响：没有任何一家用这个地址。
+
+**验收证据**：`docs/HANDOFF_LATEST.md`。
+
 ## v10.22.4 — 关于余额，页面现在照实说
 
 **只改文字，零迁移，产品行为不变。**
