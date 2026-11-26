@@ -210,6 +210,8 @@ RESERVED_WITHOUT_A_LOCAL_ROUTE = {
     # nginx answers these at the edge for the house website (v10.18.0).
     "production", "work", "tools", "labs", "about", "services", "contact",
     "ai", "sitemap-pwe.xml", "404.html",
+    # Caddy hands `/blog/*` to the house website (2026-11-25).
+    "blog",
     # Registered on a blueprint rather than `@app.route`.
     "v1", "s",
     # Reserved as a pair with a route that does exist: `/zh/...` is real, `en`

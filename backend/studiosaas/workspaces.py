@@ -78,6 +78,9 @@ RESERVED_SLUGS = {
     "ai",
     "sitemap-pwe.xml",
     "404.html",
+    # `/blog/` and `/zh/blog/` joined the house website on 2026-11-25. Caddy's
+    # @house matcher hands `/blog/*` to it before this app sees the request.
+    "blog",
 }
 
 
