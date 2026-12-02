@@ -100,7 +100,7 @@
 
 ## 给评测用的快照
 
-- 位置：worktree `~/Developer/worktrees/studiosaas-assist-knowledge/outputs/assist-knowledge-2026-10-09-production-plans/`（被 git 忽略）。
+- 位置：主 checkout 的 `outputs/assist-knowledge-2026-10-09-production-plans/`（被 git 忽略；2026-12-02 从已不再使用的 worktree `~/Developer/worktrees/studiosaas-assist-knowledge` 复制过来）。
 - 它与生产 2026-10-10 的内容只差版本号：快照里是 `v10.20.5`，生产是 `v10.20.6`。套餐数字相同。
 - 生产已经可读，评测可以直接读生产的四个地址。
 
