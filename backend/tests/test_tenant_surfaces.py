@@ -126,7 +126,9 @@ def test_workspace_escapes_tenant_name_for_html_and_javascript(tmp_path):
     )
     register_html = (app_root / workspace_path / "register.html").read_text(encoding="utf-8")
     assert "Artist&#x27;s &lt;Friends&gt; &amp; Studio Registration" in register_html
-    assert "const TENANT_NAME = \"Artist's <Friends> & Studio\";" in register_html
+    # Inside a script the name keeps its value but carries no raw <, > or &:
+    # see test_tenant_name_in_inline_scripts.py.
+    assert "const TENANT_NAME = \"Artist's \\u003cFriends\\u003e \\u0026 Studio\";" in register_html
     inline_script = register_html.rsplit("<script>", 1)[1].split("</script>", 1)[0]
     subprocess.run(
         ["node", "--check"],

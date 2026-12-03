@@ -84,6 +84,25 @@ RESERVED_SLUGS = {
 }
 
 
+def script_json(value) -> str:
+    """JSON that is safe to place inside an inline <script> block.
+
+    `json.dumps` leaves `<`, `>` and `&` as they are, so a value carrying
+    `</script>` would end the block early. Escaping them as \\u003c etc. keeps
+    the same JavaScript value. U+2028 and U+2029 are escaped too: they are
+    valid in JSON but end a line in older JavaScript parsers.
+    """
+
+    return (
+        json.dumps(value, ensure_ascii=False)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+
 class WorkspaceError(RuntimeError):
     """Raised when a tenant workspace cannot be generated safely."""
 
@@ -241,7 +260,7 @@ def ensure_tenant_workspace(
     replacements = {
         "{{TENANT_SLUG}}": slug,
         "{{TENANT_NAME}}": escape(name, quote=True),
-        "{{TENANT_NAME_JSON}}": json.dumps(name, ensure_ascii=False),
+        "{{TENANT_NAME_JSON}}": script_json(name),
         "{{TENANT_HEAD_TITLE}}": escape(resolved_head["title"], quote=True),
         "{{TENANT_HEAD_DESCRIPTION}}": escape(resolved_head["description"], quote=True),
     }
