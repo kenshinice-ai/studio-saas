@@ -20,9 +20,9 @@ The documentation authority map is `docs/README.md`.
 
 | Layer | Verified state | Evidence |
 |---|---|---|
-| Source | **v10.22.6, release candidate** — on `main`, not deployed | Escaping only; **zero migrations**. Local gate and CI gate results are recorded at step 9. |
-| Package | **not built yet** | Expected `dist/PWE-StudioSaaS-aws-10.22.6.tar.gz` (archival) and `dist/PWE-Studio-Edition-10.22.6.tar.gz`. |
-| Production | **v10.22.5** (`pwestudio.online`, Oracle ARM, commit `953fbcb`) | v10.22.6 is not deployed. |
+| Source | **v10.22.6, released** — deployed commit `246c455` on `main` | Escaping only; **zero migrations**. Local gate `All checks passed`, pytest 2752 passed / 41 skipped; CI gate passed on the same commit. |
+| Package | **built and verified** | `dist/PWE-StudioSaaS-aws-10.22.6.tar.gz` SHA-256 `2fd625ce2dabcb57170d1554a0bd88403eab62041617273b089f6182b1f5dfe1` (archival); `dist/PWE-Studio-Edition-10.22.6.tar.gz` SHA-256 `07743664d8798195e434cb25b36d8bafc91538b228930b3ec0d0e1ef788e8683`. Three-way commit guard equal. |
+| Production | **v10.22.6** (`pwestudio.online`, Oracle ARM, commit `246c455`) | Measured 2026-12-03: deep health `db=ok`, `mode=saas`, `workspaces.stale=0`; six public pages of two tenants return 200. The browser matrix was not run (local Playwright browsers missing). |
 
 Source, Package and Production are separate facts; do not infer Production
 from `VERSION` or from an archive filename.

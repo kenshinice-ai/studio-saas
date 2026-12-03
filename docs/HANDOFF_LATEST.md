@@ -20,18 +20,28 @@
 - **[决定] 流水和同意记录要不要在数据库层面锁死（收回应用角色对 `credit_transactions`、`student_publication_consent_events`、`audit_logs` 的修改和删除权限）** — 推荐：做，先查清租户清除和归档恢复要用哪个角色删这些行 · 不定：「只增不改」只靠代码自觉，数据库不拦 · 自 2026-10-22
 - **[决定] 手动校准余额要不要强制填写原因** — 推荐：要，后台加一个必填原因，接口没有原因就拒绝 · 不定：页面只能写「目前不要求原因」 · 自 2026-10-22
 
-## 当前四层身份（v10.22.6，2026-12-03 · **已准备，未部署**）
+## 当前四层身份（v10.22.6，2026-12-03 · **已发布、已部署**）
 
-> 第 1–5 步在做；第 6–9 步未执行。下表写的是预期，部署后由实测回填（runbook 第 9 步）。
+> 第 6–9 步已执行，本表已由实测回填（runbook 第 9 步）。
 > 操作者：Claude 会话。发布由 Lee 2026-12-03 在本会话授权：「推送 部署」。
 
-| 层 | 精确事实 / 预期 |
+| 层 | 精确事实 |
 |---|---|
-| Source | 候选是 `main` 上的发布提交（提交后回填哈希）。内容：`af9320c` 公开页面内联脚本里的工作室名称改用 `script_json()` 编码。**零迁移**。 |
-| Package / SaaS | 预期 `dist/PWE-StudioSaaS-aws-10.22.6.tar.gz`。未构建。作归档。 |
-| Package / Edition | 预期 `dist/PWE-Studio-Edition-10.22.6.tar.gz`。未构建。 |
-| Production | 仍是 **v10.22.5**（`953fbcb`）。 |
-| Backup / migration | 本版零迁移，不设 `PWESTUDIO_ARM_BACKUP_TAKEN_FOR`。 |
+| Source | 部署的是 `246c45586148435d84d2fe32f5c29ecec794104d`，已在 `origin/main`。内容：`af9320c` 公开页面内联脚本里的工作室名称改用 `script_json()` 编码。**零迁移**。local gate `All checks passed`，pytest 2752 passed / 41 skipped；CI gate 在同一提交上通过（run 47058820424）。 |
+| Package / SaaS | `dist/PWE-StudioSaaS-aws-10.22.6.tar.gz`，SHA-256 `2fd625ce2dabcb57170d1554a0bd88403eab62041617273b089f6182b1f5dfe1`，`BUILD_INFO` commit `246c455…`。作归档。 |
+| Package / Edition | `dist/PWE-Studio-Edition-10.22.6.tar.gz`，SHA-256 `07743664d8798195e434cb25b36d8bafc91538b228930b3ec0d0e1ef788e8683`，`BUILD_INFO` commit `246c455…`。两个包通过 `verify_release_bundles.sh`；三方提交守卫全等。 |
+| Production | `pwestudio.online` = **v10.22.6**（Oracle ARM，commit `246c455`）。2026-12-03 由 `bash deploy/oracle/pwestudio_arm.sh deploy 246c45586148435d84d2fe32f5c29ecec794104d` 部署，脚本末行 `Deployed: 246c45586148 as v10.22.6`；深健康 `appVersion=10.22.6`、`db=ok`、`mode=saas`、`workspaces.stale=0`（5 个租户），磁盘 24.1%。 |
+| Backup / migration | **本版零迁移**。主机最近一次定时备份 2026-12-03 03:16 AEDT，`db exit=0`。 |
+
+### 部署后验收（生产实测，2026-12-03）
+
+| 验的东西 | 结果 |
+|---|---|
+| 公开页面 | `lets-paint-showcase`、`music-studio-showcase` 的报名、作品、课表页共 6 页都是 200，每页的工作室名称照常 |
+
+### 这次不声称的
+
+- **浏览器矩阵没有跑。** 本机的 Playwright 浏览器不在了。本版只改名称的编码方式，验收用的是深健康和 6 个公开页面。
 
 ## 上一版四层身份（v10.22.5，2026-11-27 · 已发布、已部署）
 
