@@ -1,11 +1,11 @@
 # PWE Studio
 
-## v10.22.5 release identity — the blog slug is reserved
+## v10.22.6 release identity — tenant names escaped inside inline scripts
 
-`VERSION` = **10.22.5** and `backend/server.py` reports `APP_VERSION=10.22.5`.
-**Zero migrations.** `blog` joins `RESERVED_SLUGS` (`d5b3079`): pwe-house
-serves `/blog/` and `/zh/blog/` since 2026-11-25, and Caddy hands `/blog/*`
-to it, so a tenant at that slug would never be served. No tenant used it.
+`VERSION` = **10.22.6** and `backend/server.py` reports `APP_VERSION=10.22.6`.
+**Zero migrations.** The three public pages that embed a tenant's name in an
+inline script now encode it with `script_json()` (`af9320c`), which keeps the
+value and escapes `<`, `>`, `&`, U+2028 and U+2029.
 
 > This heading, and the table below it, are written by hand at runbook steps 3
 > and 9. They used to be maintained by `replace_all README.md "$OLD" "$NEW"` in
@@ -20,9 +20,9 @@ The documentation authority map is `docs/README.md`.
 
 | Layer | Verified state | Evidence |
 |---|---|---|
-| Source | **v10.22.5, released** — deployed commit `953fbcb` on `main` | One reserved slug; **zero migrations**. Local gate `All checks passed`, pytest 2745 passed / 41 skipped; CI gate passed on the same commit. |
-| Package | **built and verified** | `dist/PWE-StudioSaaS-aws-10.22.5.tar.gz` SHA-256 `0f0dbaf10263443819ae07ba622cefbd89b4f5dbe7d24b9fec09bf26a4083793` (archival); `dist/PWE-Studio-Edition-10.22.5.tar.gz` SHA-256 `b202be87eef1ab2e54442d34ad820742166e08772af530dd3d91dd0e0544f890`. Three-way commit guard equal. |
-| Production | **v10.22.5** (`pwestudio.online`, Oracle ARM, commit `953fbcb`) | Measured 2026-11-27: deep health `db=ok`, `mode=saas`; the running image reserves `blog`. The browser matrix was not run (local Playwright browsers missing). |
+| Source | **v10.22.6, release candidate** — on `main`, not deployed | Escaping only; **zero migrations**. Local gate and CI gate results are recorded at step 9. |
+| Package | **not built yet** | Expected `dist/PWE-StudioSaaS-aws-10.22.6.tar.gz` (archival) and `dist/PWE-Studio-Edition-10.22.6.tar.gz`. |
+| Production | **v10.22.5** (`pwestudio.online`, Oracle ARM, commit `953fbcb`) | v10.22.6 is not deployed. |
 
 Source, Package and Production are separate facts; do not infer Production
 from `VERSION` or from an archive filename.
